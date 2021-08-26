@@ -57,6 +57,8 @@ sudo certbot renew
 (venv) $ flask db upgrade                      # upgrade the database
 (venv) $ sudo supervisorctl start myoxia       # start a new server
 ```
+# How to pull data using DVC
+Using DVC you can pull the database and data with a simple ```dvc pull```. You might need to modify .dvc/config to configure your access.
 
 # MYO-xIA Log Files
 ```bash
