@@ -14,14 +14,16 @@ sudo apt install supervisor nginx git
 
 # Clone Git Repo + Dependencies 2
 git clone git@github.com:lambda-science/MYO-xIA-App.git
-sudo apt install tesseract-ocr tesseract-ocr-fra tesseract-ocr-deu tesseract-ocr-spa tesseract-ocr-eng libgl1 libpq-dev python3-venv python3-dev python3-openslide openslide-tools poppler-utils
+sudo apt install tesseract-ocr tesseract-ocr-fra libgl1 libpq-dev python3-venv python3-dev
 ```
-## Setup Python environnement
+## Setup (Conda) Python environnement  
+1. You should install Conda first using from [HERE](https://www.anaconda.com/products/individual)
 ```bash
-# Set up Python Venv
-python3 -m venv venv
-source venv/bin/activate
-(venv) $ pip install -r requirements.txt
+# Set up your Python Env (Conda)
+conda env create -f environment.yml
+conda activate myoxia
+# Install Spacy Model
+(myoxia) $ python -m spacy download fr_core_news_lg
 echo "export FLASK_APP=myoxia.py" >> ~/.profile
 nano .env # SEE CONFIG FILES AT THE BOTTOM
 flask db upgrade # Init DB Model
