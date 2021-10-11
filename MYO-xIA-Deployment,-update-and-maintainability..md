@@ -8,13 +8,12 @@ Inspired and modified from: [Flask MegaTutorial](https://blog.miguelgrinberg.com
 # Install Dependencies 1
 sudo apt update
 sudo apt upgrade
-sudo apt install python3 python3-venv python3-dev
-#sudo apt install mysql-server postfix supervisor nginx git
+sudo apt install python3 python3-dev
 sudo apt install supervisor nginx git
 
 # Clone Git Repo + Dependencies 2
 git clone git@github.com:lambda-science/MYO-xIA-App.git
-sudo apt install tesseract-ocr tesseract-ocr-fra libgl1 libpq-dev python3-venv python3-dev
+sudo apt install tesseract-ocr tesseract-ocr-fra libgl1 libpq-dev python3-dev
 ```
 ## Setup (Conda) Python environnement  
 1. You should install Conda first using from [HERE](https://www.anaconda.com/products/individual)
@@ -54,10 +53,10 @@ sudo certbot renew
 
 # How to update MYO-xIA
 ```bash
-(venv) $ git pull                              # download the new version
-(venv) $ sudo supervisorctl stop myoxia        # stop the current server
-(venv) $ flask db upgrade                      # upgrade the database
-(venv) $ sudo supervisorctl start myoxia       # start a new server
+(myoxia) $ git pull                              # download the new version
+(myoxia) $ sudo supervisorctl stop myoxia        # stop the current server
+(myoxia) $ flask db upgrade                      # upgrade the database
+(myoxia) $ sudo supervisorctl start myoxia       # start a new server
 ```
 # How to pull data using DVC
 Using DVC you can pull the database and data with a simple ```dvc pull```. You might need to modify .dvc/config to configure your access.
@@ -106,7 +105,7 @@ MAIL_PASSWORD=<MDP-EMAIL>
 ### Supervisor Process
 ```bash
 [program:myoxia]
-command=/home/<YOUR_USER>/myoxia/venv/bin/gunicorn -b localhost:8000 --timeout 900 --workers 4 --threads 8 --preload myoxia:app
+command=/home/<YOUR_USER>/anaconda3/envs/myoxia/bin/gunicorn -b localhost:8000 --timeout 900 --workers 4 --threads 8 --preload myoxia:app
 directory=/home/<YOUR_USER>/myoxia
 user=<YOUR_USER>
 autostart=true
