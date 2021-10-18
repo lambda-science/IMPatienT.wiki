@@ -8,19 +8,24 @@ Inspired and modified from: [Flask MegaTutorial](https://blog.miguelgrinberg.com
 # Install Dependencies 1
 sudo apt update
 sudo apt upgrade
-sudo apt install python3 python3-dev
+sudo apt install python3 python-is-python3 python3-pip python3-dev
 sudo apt install supervisor nginx git
 
 # Clone Git Repo + Dependencies 2
 git clone git@github.com:lambda-science/MYO-xIA-App.git
-sudo apt install tesseract-ocr tesseract-ocr-fra libgl1 libpq-dev python3-dev
+sudo apt install tesseract-ocr tesseract-ocr-fra libgl1 libpq-dev 
 ```
-## Setup (Conda) Python environnement  
-1. You should install Conda first using from [HERE](https://www.anaconda.com/products/individual)
+## Setup (PipEnv) Python environnement  
+1. Update your python, install the env and activate it
 ```bash
-# Set up your Python Env (Conda)
-conda env create -f environment.yml
-conda activate myoxia
+# Update your python
+python -m pip install pip --upgrade
+python -m pip install pipenv
+export PATH=$HOME/.local/bin:$PATH
+export PIPENV_VENV_IN_PROJECT="enabled"
+# Install the env and activate it
+pipenv install
+pipenv shell
 # Install Spacy Model
 (myoxia) $ python -m spacy download fr_core_news_lg
 echo "export FLASK_APP=myoxia.py" >> ~/.profile
