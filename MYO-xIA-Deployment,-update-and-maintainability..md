@@ -110,7 +110,7 @@ MAIL_PASSWORD=<MDP-EMAIL>
 ### Supervisor Process
 ```bash
 [program:myoxia]
-command=/home/<YOUR_USER>/anaconda3/envs/myoxia/bin/gunicorn -b localhost:8000 --timeout 900 --workers 4 --threads 8 --preload myoxia:app
+command=/home/<YOUR_USER>/myoxia/.venv/bin/gunicorn -b localhost:8000 --timeout 900 --workers 4 --threads 8 --preload myoxia:app
 directory=/home/<YOUR_USER>/myoxia
 user=<YOUR_USER>
 autostart=true
