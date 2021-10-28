@@ -21,7 +21,8 @@ wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 chmod +x Miniconda3-latest-Linux-x86_64.sh
 ./Miniconda3-latest-Linux-x86_64.sh
 conda activate base
-conda install -c conda-forge poetry dvc-ssh
+conda install -c conda-forge mamba 
+mamba install -c conda-forge poetry dvc-ssh
 ```
 
 ## Install your python Poetry Envrionnement & activate it
