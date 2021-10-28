@@ -23,6 +23,7 @@ chmod +x Miniconda3-latest-Linux-x86_64.sh
 conda activate base
 conda install -c conda-forge mamba 
 mamba install -c conda-forge poetry dvc-ssh
+# Optional bug w/ dvc fix  pip install sshfs[bcrypt]
 ```
 
 ## Install your python Poetry Envrionnement & activate it
