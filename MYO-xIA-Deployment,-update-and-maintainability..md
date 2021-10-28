@@ -8,28 +8,30 @@ Inspired and modified from: [Flask MegaTutorial](https://blog.miguelgrinberg.com
 # Install Dependencies 1
 sudo apt update
 sudo apt upgrade
-sudo apt install python3 python-is-python3 python3-pip python3-dev
 sudo apt install supervisor nginx git
+sudo apt install tesseract-ocr tesseract-ocr-osd tesseract-ocr-fra
 
 # Clone Git Repo + Dependencies 2
 git clone git@github.com:lambda-science/MYO-xIA-App.git
-sudo apt install tesseract-ocr tesseract-ocr-fra libgl1 libpq-dev 
 ```
-## Setup (PipEnv) Python environnement  
-1. Update your python, install the env and activate it
+
+## Install Python with Miniconda (+Poetry & DVC)
 ```bash
-# Update your python
-python -m pip install pip --upgrade
-python -m pip install pipenv
-# poetry config virtualenvs.in-project true
-# poetry install
-export PATH=$HOME/.local/bin:$PATH
-export PIPENV_VENV_IN_PROJECT="enabled"
-# Install the env and activate it
-pipenv install
-pipenv shell
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+chmod +x Miniconda3-latest-Linux-x86_64.sh
+./Miniconda3-latest-Linux-x86_64.sh
+conda activate base
+conda install -c conda-forge poetry dvc-ssh
+```
+
+## Install your python Poetry Envrionnement & activate it
+```bash
+poetry config virtualenvs.in-project true
+poetry install
+poetry shell
+
 # Install Spacy Model
-(myoxia) $ python -m spacy download fr_core_news_lg
+(.venv) $ python -m spacy download fr_core_news_lg
 echo "export FLASK_APP=myoxia.py" >> ~/.profile
 nano .env # SEE CONFIG FILES AT THE BOTTOM
 flask db upgrade # Init DB Model
