@@ -8,7 +8,7 @@ Inspired and modified from: [Flask MegaTutorial](https://blog.miguelgrinberg.com
 # Install Dependencies 1
 sudo apt update
 sudo apt upgrade
-sudo apt install supervisor nginx git
+sudo apt install supervisor nginx git poppler-utils
 sudo apt install tesseract-ocr tesseract-ocr-osd tesseract-ocr-fra
 
 # Clone Git Repo + Dependencies 2
