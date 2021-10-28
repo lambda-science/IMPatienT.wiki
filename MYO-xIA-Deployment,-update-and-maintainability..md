@@ -21,6 +21,8 @@ sudo apt install tesseract-ocr tesseract-ocr-fra libgl1 libpq-dev
 # Update your python
 python -m pip install pip --upgrade
 python -m pip install pipenv
+# poetry config virtualenvs.in-project true
+# poetry install
 export PATH=$HOME/.local/bin:$PATH
 export PIPENV_VENV_IN_PROJECT="enabled"
 # Install the env and activate it
