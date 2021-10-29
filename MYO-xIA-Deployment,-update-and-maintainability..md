@@ -98,7 +98,7 @@ Using DVC you can pull the database and data with a simple ```dvc pull```. You m
 ```bash
 mkdir /backup/
 > crontab -e
-0 0 * * * cd /backup/ && /bin/cp /home/<YOUR_USER>/myoxia/config/ontology.json ontology.json && /bin/cp /home/<YOUR_USER>/myoxia/app.db app.db && /bin/tar --remove-files -czf $(date +"%FT%H%M")-backup.tar.gz app.db ontology.json
+0 0 * * * cd /backup/ && /bin/cp /home/<YOUR_USER>/myoxia/data/ontology/ontology.json ontology.json && /bin/cp /home/<YOUR_USER>/myoxia/data/database/app.db app.db && /bin/tar --remove-files -czf $(date +"%FT%H%M")-backup.tar.gz app.db ontology.json
 > crontab -l
 ```
 
