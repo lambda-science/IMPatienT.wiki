@@ -1,5 +1,9 @@
 If you can't run the scripts, you might need to do a `chmod +x docker/*.sh` before !  
 
+# 0- Clone the repository  
+`git clone https://github.com/lambda-science/MYO-xIA-App.git myoxia`  
+`cd myoxia`  
+
 # 1- Building the image
 To build the docker image run `build.sh`  
 `./docker/build.sh`  
