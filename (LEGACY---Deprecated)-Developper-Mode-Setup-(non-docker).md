@@ -27,8 +27,8 @@ Note: This mode is deprecated, the preferred mode to have the correct developer 
    Aditionally install Spacy NLP Model using:  
    `python -m spacy download fr_core_news_lg`  
 
-5. Run the app with the boot developper script
-   `chmod +X dev_boot.sh`  
+5. Run the app with the boot developper script  
+   `chmod +x dev_boot.sh`  
    `./dev_boot.sh`
 
 6. Go to [127.0.0.1:5000/](http://127.0.0.1:5000/) in your web-browser and use the application. Developper account is: username: admin password: admin
