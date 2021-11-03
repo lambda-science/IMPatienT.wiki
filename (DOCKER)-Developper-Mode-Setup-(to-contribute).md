@@ -1,5 +1,8 @@
 Using **Docker** to install the complete developper environnement is the prefered way to contribute and run MYO-xIA code !
-Please make sure you have **Docker** installed on your computer (Linux) or **Docker Desktop** (Windows/Mac).
+Please make sure you have **Docker** installed on your computer (Linux) or **Docker Desktop** (Windows/Mac).  
+
+For VSCode user, the .devcontainer folder contains the configuration required to use the `Remote: Containers` extension to develop in this container.  
+For users of other IDE or that don't want to use the VSCode extension, see bellow for the generic guide !
 
 1. Clone the repository using:  
 `https://github.com/lambda-science/MYO-xIA-App.git myoxia`
