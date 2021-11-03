@@ -28,6 +28,7 @@ mamba install -c conda-forge poetry dvc-ssh
 
 ## Install your python Poetry Envrionnement & activate it
 ```bash
+poetry config virtualenvs.in-project true
 poetry install
 poetry shell
 
