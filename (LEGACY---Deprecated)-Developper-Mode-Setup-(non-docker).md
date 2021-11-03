@@ -20,6 +20,7 @@ Note: This mode is deprecated, the preferred mode to have the correct developer 
 4. Clone the repository and create the environnement:  
    `git clone https://github.com/lambda-science/MYO-xIA-App.git myoxia`    
    `cd myoxia`  
+   `poetry config virtualenvs.in-project true`  
    `poetry install`
    
 4. Activate the environnement  & install NLP model  
