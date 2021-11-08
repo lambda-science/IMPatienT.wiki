@@ -27,6 +27,7 @@ Note: This mode is deprecated, the preferred mode to have the correct developer 
    `poetry shell`  
    Aditionally install Spacy NLP Model using:  
    `python -m spacy download fr_core_news_lg`  
+   `python -m spacy download en_core_web_lg`  
 
 5. Run the app with the boot developper script  
    `chmod +x dev_boot.sh`  
