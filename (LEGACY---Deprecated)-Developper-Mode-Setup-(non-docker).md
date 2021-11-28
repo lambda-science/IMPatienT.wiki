@@ -18,8 +18,8 @@ Note: This mode is deprecated, the preferred mode to have the correct developer 
    mamba install -c conda-forge poetry dvc-ssh
    ```
 4. Clone the repository and create the environnement:  
-   `git clone https://github.com/lambda-science/MYO-xIA-App.git myoxia`    
-   `cd myoxia`  
+   `git clone https://github.com/lambda-science/EHRoes.git ehroes`    
+   `cd ehroes`  
    `poetry config virtualenvs.in-project true`  
    `poetry install`
    
