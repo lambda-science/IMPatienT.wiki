@@ -26,4 +26,4 @@ nano docker/run.sh
 ```
 
 ## Congrats your EHRoes container should be up and running now on the port your specified (default: 8000).  
-To expose your container to the web (using a domain name) please refer to the [LINUX Deploy & Maintain Wiki page](https://github.com/lambda-science/EHRoes/wiki/(LINUX)-Deploy-&-Maintain-EHRoes). This process can be done by installing and configuring Nginx and Certbot (HTTPS).
+To expose your container to the web (using a domain name) please refer to the [LINUX Deploy & Maintain Wiki page](https://github.com/lambda-science/MYO-xIA-App/wiki/(LINUX)-Deploy-&-Maintain-EHRoes). This process can be done by installing and configuring Nginx and Certbot (HTTPS).
