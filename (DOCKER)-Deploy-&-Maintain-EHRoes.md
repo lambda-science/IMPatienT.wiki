@@ -1,8 +1,8 @@
 If you can't run the scripts, you might need to do a `chmod +x docker/*.sh` before !  
 
 # 0- Clone the repository  
-`git clone https://github.com/lambda-science/MYO-xIA-App.git myoxia`  
-`cd myoxia`  
+`git clone https://github.com/lambda-science/EHRoes.git ehroes`  
+`cd ehroes`  
 
 # 1- Building the image
 To build the docker image run `build.sh`  
@@ -25,5 +25,5 @@ nano docker/run.sh
 ./docker/run.sh
 ```
 
-## Congrats your MYO-xIA container should be up and running now on the port your specified (default: 8000).  
-To expose your container to the web (using a domain name) please refer to the [LINUX Deploy & Maintain Wiki page](https://github.com/lambda-science/MYO-xIA-App/wiki/(LINUX)-Deploy-&-Maintain-MYO-xIA). This process can be done by installing and configuring Nginx and Certbot (HTTPS).
+## Congrats your EHRoes container should be up and running now on the port your specified (default: 8000).  
+To expose your container to the web (using a domain name) please refer to the [LINUX Deploy & Maintain Wiki page](https://github.com/lambda-science/EHRoes/wiki/(LINUX)-Deploy-&-Maintain-EHRoes). This process can be done by installing and configuring Nginx and Certbot (HTTPS).
