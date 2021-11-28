@@ -1,4 +1,4 @@
-# How to deploy MYO-xIA
+# How to deploy EHRoes
 Inspired and modified from: [Flask MegaTutorial](https://blog.miguelgrinberg.com/post/the-flask-mega-tutorial-part-xvii-deployment-on-linux)  
 
 /!\ In all command: **Be sure to modifiy <YOUR_USER> to your login.**  
@@ -12,7 +12,7 @@ sudo apt install supervisor nginx git poppler-utils
 sudo apt install tesseract-ocr tesseract-ocr-osd tesseract-ocr-fra
 
 # Clone Git Repo + Dependencies 2
-git clone git@github.com:lambda-science/MYO-xIA-App.git
+git clone git@github.com:lambda-science/EHRoes.git
 ```
 
 ## Install Python with Miniconda (+Poetry & DVC)
@@ -34,16 +34,16 @@ poetry shell
 
 # Install Spacy Model
 (.venv) $ python -m spacy download fr_core_news_lg
-echo "export FLASK_APP=myoxia.py" >> ~/.profile
+echo "export FLASK_APP=ehroes.py" >> ~/.profile
 nano .env # SEE CONFIG FILES AT THE BOTTOM
 flask db upgrade # Init DB Model
 ```
-## Setup Supervisor process for Myoxia and NGINX
+## Setup Supervisor process for EHRoes and NGINX
 ```bash
-sudo nano /etc/supervisor/conf.d/myoxia.conf # SEE CONFIG FILES AT THE BOTTOM
+sudo nano /etc/supervisor/conf.d/ehroes.conf # SEE CONFIG FILES AT THE BOTTOM
 sudo supervisorctl reload
 sudo rm /etc/nginx/sites-enabled/default
-sudo nano /etc/nginx/sites-enabled/myoxia # SEE CONFIG FILES AT THE BOTTOM
+sudo nano /etc/nginx/sites-enabled/ehroes # SEE CONFIG FILES AT THE BOTTOM
 sudo nginx -t
 sudo service nginx reload
 sudo chown -R $USER /data/ # Get ownership on data folder
@@ -55,51 +55,51 @@ sudo add-apt-repository ppa:certbot/certbot
 sudo apt update
 sudo apt install certbot
 mkdir /home/<YOUR_USER>/letsencrypt
-sudo certbot certonly --webroot -w /home/<YOUR_USER>/letsencrypt -d myoxia.lbgi.fr
+sudo certbot certonly --webroot -w /home/<YOUR_USER>/letsencrypt -d <your_domaine.name.tld>
 
 ## To Renew Certificates (90 days)
 sudo certbot renew
 ```
 ## **Installation should be done.**
 
-# How to update MYO-xIA
+# How to update EHRoes
 ```bash
-(myoxia) $ git pull                              # download the new version
-(myoxia) $ sudo supervisorctl stop myoxia        # stop the current server
-(myoxia) $ flask db upgrade                      # upgrade the database
-(myoxia) $ sudo supervisorctl start myoxia       # start a new server
+(ehroes) $ git pull                              # download the new version
+(ehroes) $ sudo supervisorctl stop ehroes        # stop the current server
+(ehroes) $ flask db upgrade                      # upgrade the database
+(ehroes) $ sudo supervisorctl start ehroes       # start a new server
 ```
 # How to pull data using DVC
 Using DVC you can pull the database and data with a simple ```dvc pull```. You might need to modify .dvc/config to configure your access.
 
-# MYO-xIA Log Files
+# EHRoes Log Files
 ```bash
 /var/log/nginx/access.log
 # All request in NGINX Format (IP, Date, Page)
 /var/log/nginx/error.log
 # NGINX Errors (often empty)
 
-/var/log/myoxia_access.log
+/var/log/ehroes_access.log
 # All Request in UNICORN Format (IP, Date, Page)
-/var/log/myoxia_error.log
+/var/log/ehroes_error.log
 # GUNICORN Errors (often empty)
 
-/var/log/supervisor/myoxia-stderr---supervisor-XXXXXXX.log
+/var/log/supervisor/ehroes-stderr---supervisor-XXXXXXX.log
 # Stdout GUNICORN + Python Errors (& worker print)
 
-/var/log/supervisor/myoxia-stdout---supervisor-XXXXXXX.log
+/var/log/supervisor/ehroes-stdout---supervisor-XXXXXXX.log
 # Print statement (stdout)
 
-/home/<YOUR_USER>/myoxia/logs/MYOxIA.log
+/home/<YOUR_USER>/ehroes/logs/EHRoes.log
 # Python Errors
-# Also the traceback sent by mail to the adress configures in MYO-xIA
+# Also the traceback sent by mail to the adress configures in EHRoes
 ```
 
 # Automatic daily Backup of SQLITE DB and Ontology json.
 ```bash
 mkdir /backup/
 > crontab -e
-0 0 * * * cd /backup/ && /bin/cp /home/<YOUR_USER>/myoxia/data/ontology/ontology.json ontology.json && /bin/cp /home/<YOUR_USER>/myoxia/data/database/app.db app.db && /bin/tar --remove-files -czf $(date +"%FT%H%M")-backup.tar.gz app.db ontology.json
+0 0 * * * cd /backup/ && /bin/cp /home/<YOUR_USER>/ehroes/data/ontology/ontology.json ontology.json && /bin/cp /home/<YOUR_USER>/ehroes/data/database/app.db app.db && /bin/tar --remove-files -czf $(date +"%FT%H%M")-backup.tar.gz app.db ontology.json
 > crontab -l
 ```
 
@@ -115,9 +115,9 @@ MAIL_PASSWORD=<MDP-EMAIL>
 ```
 ### Supervisor Process
 ```bash
-[program:myoxia]
-command=/home/<YOUR_USER>/myoxia/.venv/bin/gunicorn -b localhost:8000 --timeout 900 --workers 4 --threads 8 --preload myoxia:app
-directory=/home/<YOUR_USER>/myoxia
+[program:ehroes]
+command=/home/<YOUR_USER>/ehroes/.venv/bin/gunicorn -b localhost:8000 --timeout 900 --workers 4 --threads 8 --preload ehroes:app
+directory=/home/<YOUR_USER>/ehroes
 user=<YOUR_USER>
 autostart=true
 autorestart=true
@@ -129,7 +129,7 @@ killasgroup=true
 server {
     # listen on port 80 (http)
     listen 80;
-    server_name myoxia.lbgi.fr;
+    server_name ehroes.lbgi.fr;
         location ~ /.well-known {
         root /home/<YOUR_USER>/letsencrypt;
     }
@@ -141,15 +141,15 @@ server {
 server {
     # listen on port 443 (https)
     listen 443 ssl;
-    server_name myoxia.lbgi.fr;
+    server_name ehroes.lbgi.fr;
 
     # location of the self-signed SSL certificate
-    ssl_certificate /etc/letsencrypt/live/myoxia.lbgi.fr/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/myoxia.lbgi.fr/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/ehroes.lbgi.fr/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ehroes.lbgi.fr/privkey.pem;
 
     # write access and error logs to /var/log
-    access_log /var/log/myoxia_access.log;
-    error_log /var/log/myoxia_error.log;
+    access_log /var/log/ehroes_access.log;
+    error_log /var/log/ehroes_error.log;
 
     location / {
         # forward application requests to the gunicorn server
