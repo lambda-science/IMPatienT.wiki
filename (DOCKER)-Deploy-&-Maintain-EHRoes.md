@@ -11,7 +11,7 @@ This takes ~ 3 minutes and results in a 2gb image.
 Don't hesitate to modify the `config/` content before building the image to modify the resulting app (gene list, diagnostic list...)  
 
 # 2- Create the docker volume (persistent data)
-⚠️ 🚨 **This is only needed for fresh/clean/new installations. This WILL delete all your previous MYO-xIA database and ontology as this creates a new volume and overwrite its content with the content of the current directory `data/`.**  ⚠️ 🚨  
+⚠️ 🚨 **This is only needed for fresh/clean/new installations. This WILL delete all your previous EHRoes database and ontology as this creates a new volume and overwrite its content with the content of the current directory `data/`.**  ⚠️ 🚨  
 For fresh install run `create_volume.sh`:  
 `./docker/create_volume.sh`  
 NB: This can also be used to deploy/inject/restore backup data to the container: as this script copy current `data/` folder content to the volume. Simply add your `app.db` backup in `data/database/` and `ontology.json` backup in `data/ontology` and your patient folders with images in `data/images/` before running the script.  
