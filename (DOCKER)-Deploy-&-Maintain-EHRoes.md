@@ -15,6 +15,7 @@ Don't hesitate to modify the `config/` content before building the image to modi
 For fresh install run `create_volume.sh`:  
 `./docker/create_volume.sh`  
 NB: This can also be used to deploy/inject/restore backup data to the container: as this script copy current `data/` folder content to the volume. Simply add your `app.db` backup in `data/database/` and `ontology.json` backup in `data/ontology` and your patient folders with images in `data/images/` before running the script.  
+For exemple: for demo deployment, you should run `cp data/database/app.db.demo data/database/app.db` and `data/ontology/ontology.json.demo data/ontology/ontology.json`
 
 # 3- Running the container  
 To run the container you will need to modify the `run_sample.sh` with your own parameters (passwords, email address...).  
