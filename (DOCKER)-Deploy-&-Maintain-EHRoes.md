@@ -14,7 +14,7 @@ Don't hesitate to modify the `config/` content before building the image to modi
 ⚠️ 🚨 **This is only needed for fresh/clean/new installations. This WILL delete all your previous EHRoes database and ontology as this creates a new volume and overwrite its content with the content of the current directory `data/`.**  ⚠️ 🚨  
 For fresh install run `create_volume.sh`:  
 `./docker/create_volume.sh`  
-NB1: If you have issues with permissions on data folder inside the docker. You might have to `chmod 777 data/` before `./docker/create_volume.sh`
+NB1: If you have issues with permissions on data folder inside the docker. You might have to `chmod 777 data/` before `./docker/create_volume.sh`  
 NB2: This can also be used to deploy/inject/restore backup data to the container: as this script copy current `data/` folder content to the volume. Simply add your `app.db` backup in `data/database/` and `ontology.json` backup in `data/ontology` and your patient folders with images in `data/images/` before running the script.  
 For exemple: for demo deployment, you should run `cp data/database/app.db.demo data/database/app.db` and `data/ontology/ontology.json.demo data/ontology/ontology.json`
 
