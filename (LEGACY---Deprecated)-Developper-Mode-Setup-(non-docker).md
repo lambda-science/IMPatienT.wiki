@@ -3,7 +3,7 @@
 Note: This mode is deprecated, the preferred mode to have the correct developer environment to contribute is by using the docker method !
 
 1. Install Tesseract package:    
-   `sudo apt install gcc tesseract-ocr tesseract-ocr-osd tesseract-ocr-fra`  
+   `sudo apt install gcc tesseract-ocr tesseract-ocr-osd tesseract-ocr-fra poppler-utils`  
 
 2. Install Python if needed.
    ```bash
@@ -23,12 +23,6 @@ Note: This mode is deprecated, the preferred mode to have the correct developer 
    `poetry config virtualenvs.in-project true`  
    `poetry install`
    
-4. Activate the environnement  & install NLP model  
-   `poetry shell`  
-   Aditionally install Spacy NLP Model using:  
-   `python -m spacy download fr_core_news_lg`  
-   `python -m spacy download en_core_web_lg`  
-
 5. Run the app with the boot developper script  
    `chmod +x dev_boot.sh`  
    `./dev_boot.sh`
