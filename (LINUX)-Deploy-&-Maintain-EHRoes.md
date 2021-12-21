@@ -32,8 +32,6 @@ poetry config virtualenvs.in-project true
 poetry install
 poetry shell
 
-# Install Spacy Model
-(.venv) $ python -m spacy download fr_core_news_lg
 echo "export FLASK_APP=ehroes.py" >> ~/.profile
 nano .env # SEE CONFIG FILES AT THE BOTTOM
 flask db upgrade # Init DB Model
