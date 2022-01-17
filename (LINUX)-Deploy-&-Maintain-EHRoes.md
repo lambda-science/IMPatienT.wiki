@@ -70,6 +70,15 @@ sudo certbot renew
 # How to pull data using DVC
 Using DVC you can pull the database and data with a simple ```dvc pull```. You might need to modify .dvc/config to configure your access.
 
+# Register New users
+You can register an user using flask shell:
+```bash
+flask shell
+> user = User(username="demo", email="demo@demo.demo")
+> user.set_password("demo")
+> db.session.add(user)
+> db.session.commit()
+```
 # EHRoes Log Files
 ```bash
 /var/log/nginx/access.log
