@@ -1,8 +1,8 @@
 If you can't run the scripts, you might need to do a `chmod +x docker/*.sh` before !  
 
 # 0- Clone the repository  
-`git clone https://github.com/lambda-science/EHRoes.git ehroes`  
-`cd ehroes`  
+`git clone https://github.com/lambda-science/IMPatienT.git impatient`  
+`cd impatient`  
 
 # 1- Building the image
 To build the docker image run `build.sh`  
@@ -11,7 +11,7 @@ This takes ~ 3 minutes and results in a 2gb image.
 Don't hesitate to modify the `config/` content before building the image to modify the resulting app (gene list, diagnostic list...)  
 
 # 2- Create the docker volume (persistent data)
-⚠️ 🚨 **This is only needed for fresh/clean/new installations. This WILL delete all your previous EHRoes database and ontology as this creates a new volume and overwrite its content with the content of the current directory `data/`.**  ⚠️ 🚨  
+⚠️ 🚨 **This is only needed for fresh/clean/new installations. This WILL delete all your previous IMPatienT database and ontology as this creates a new volume and overwrite its content with the content of the current directory `data/`.**  ⚠️ 🚨  
 For fresh install run `create_volume.sh`:  
 `./docker/create_volume.sh`  
 NB1: If you have issues with permissions on data folder inside the docker. You might have to `chown -R 1000 data/` before `./docker/create_volume.sh`  
@@ -27,6 +27,6 @@ nano docker/run.sh
 ./docker/run.sh
 ```
 
-## Congrats your EHRoes container should be up and running now on the port your specified (default: 8000).  
-To expose your container to the web (using a domain name) please refer to the [LINUX Deploy & Maintain Wiki page](https://github.com/lambda-science/MYO-xIA-App/wiki/(LINUX)-Deploy-&-Maintain-EHRoes). This process can be done by installing and configuring Nginx and Certbot (HTTPS).
+## Congrats your IMPatienT container should be up and running now on the port your specified (default: 8000).  
+To expose your container to the web (using a domain name) please refer to the [LINUX Deploy & Maintain Wiki page](https://github.com/lambda-science/MYO-xIA-App/wiki/(LINUX)-Deploy-&-Maintain-IMPatienT). This process can be done by installing and configuring Nginx and Certbot (HTTPS).
 
