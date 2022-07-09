@@ -5,9 +5,9 @@ For VSCode user, the .devcontainer folder contains the configuration required to
 For users of other IDE or that don't want to use the VSCode extension, see bellow for the generic guide !
 
 1. Clone the repository using:  
-`https://github.com/lambda-science/EHRoes.git ehroes`
+`git clone git@github.com:lambda-science/IMPatienT.git`
 2. Build the docker image and run it using by running:  
-`cd ehroes`  
+`cd IMPatienT`  
 `chmod +x docker/dev_build_run.sh`  
 `./dev_build_run.sh`  
 
