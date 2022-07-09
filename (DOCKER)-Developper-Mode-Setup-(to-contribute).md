@@ -1,4 +1,4 @@
-Using **Docker** to install the complete developper environnement is the prefered way to contribute and run EHRoes code !
+Using **Docker** to install the complete developper environnement is the prefered way to contribute and run IMPatienT code !
 Please make sure you have **Docker** installed on your computer (Linux) or **Docker Desktop** (Windows/Mac).  
 
 For VSCode user, the .devcontainer folder contains the configuration required to use the `Remote: Containers` extension to develop in this container.  
