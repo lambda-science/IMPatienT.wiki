@@ -1,6 +1,6 @@
 # Developper Mode Setup (Conda+Poetry):
 
-Note: This mode is not recommanded as it is harder to maintain for all users, the preferred mode to have the correct developer environment to contribute is by using the docker method !
+Note: This mode is not recommended as it is harder to maintain for all users. The preferred mode to have the correct developer environment to contribute is by using the docker method !
 
 1. Install Tesseract package:    
    `sudo apt install gcc tesseract-ocr tesseract-ocr-osd tesseract-ocr-fra poppler-utils`  
