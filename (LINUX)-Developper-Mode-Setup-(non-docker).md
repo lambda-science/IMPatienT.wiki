@@ -1,6 +1,6 @@
 # Developper Mode Setup (Conda+Poetry):
 
-Note: This mode is deprecated, the preferred mode to have the correct developer environment to contribute is by using the docker method !
+Note: This mode is not recommanded as it is harder to maintain for all users, the preferred mode to have the correct developer environment to contribute is by using the docker method !
 
 1. Install Tesseract package:    
    `sudo apt install gcc tesseract-ocr tesseract-ocr-osd tesseract-ocr-fra poppler-utils`  
@@ -18,8 +18,8 @@ Note: This mode is deprecated, the preferred mode to have the correct developer 
    mamba install -c conda-forge poetry dvc-ssh
    ```
 4. Clone the repository and create the environnement:  
-   `git clone https://github.com/lambda-science/EHRoes.git ehroes`    
-   `cd ehroes`  
+   `git clone git@github.com:lambda-science/IMPatienT.git`    
+   `cd IMPatienT`  
    `poetry config virtualenvs.in-project true`  
    `poetry install`
    
