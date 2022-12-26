@@ -4,9 +4,13 @@ If you can't run the scripts, you might need to do a `chmod +x docker/*.sh` befo
 `git clone https://github.com/lambda-science/IMPatienT.git impatient`  
 `cd impatient`  
 
-# 1- Building the image
-To build the docker image run `build.sh`  
-`./docker/build.sh`  
+# 1- Pull Latest Image or Build from Source
+* Pull Latest Image:  
+`docker pull corentinm7/impatient:latest`  
+OR
+* Build from Source:  
+run `build.sh` with `./docker/build.sh`  
+
 This takes ~ 3 minutes and results in a 2gb image.  
 Don't hesitate to modify the `config/` content before building the image to modify the resulting app (gene list, diagnostic list...)  
 
